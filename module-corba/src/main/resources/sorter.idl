@@ -1,0 +1,21 @@
+module nl
+{
+module aim
+{
+module asd
+{
+module broker
+{
+module corba
+{
+typedef sequence<long> LongList;
+
+interface Sorter
+{
+LongList sort(in LongList dataToSort);
+};
+};
+};
+};
+};
+};
