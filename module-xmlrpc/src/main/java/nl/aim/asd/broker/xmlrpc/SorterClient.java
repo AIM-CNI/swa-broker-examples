@@ -5,8 +5,12 @@ import org.apache.xmlrpc.client.XmlRpcClientConfigImpl;
 import org.apache.xmlrpc.client.XmlRpcCommonsTransportFactory;
 
 import java.net.URL;
+import java.util.Random;
+import java.util.stream.Collectors;
 
 public class SorterClient {
+    private static final int SIZE_OF_LIST_TO_SORT = 1000;
+
     public static void main(String[] args) throws Exception {
         // create configuration
         XmlRpcClientConfigImpl config = new XmlRpcClientConfigImpl();
@@ -22,7 +26,10 @@ public class SorterClient {
         client.setConfig(config);
 
         // make the a regular call
-        Object[] params = new Object[] { new Integer[]{5, 4, 3, 2, 1} };
+        Integer[] input = new Integer[SIZE_OF_LIST_TO_SORT];
+        new Random().ints(SIZE_OF_LIST_TO_SORT).boxed().collect(Collectors.toList()).toArray(input);
+
+        Object[] params = new Object[] { input };
         Object[] result = (Object[]) client.execute("Sorter.sort", params);
         for (Object o : result) {
             System.out.println(o);
