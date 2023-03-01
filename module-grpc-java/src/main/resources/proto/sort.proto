@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "nl.aim.asd.broker.grpc.api";
+option csharp_namespace="SorterClient.CSharp";
+option java_outer_classname = "Sorter";
+option objc_class_prefix = "HLW";
+
+package sorter;
+
+// The greeting service definition.
+service SorterService {
+  // Sends a greeting
+  rpc Sort (SortRequest) returns (SortResponse) {}
+}
+
+// The request message containing the user's name.
+message SortRequest {
+  repeated int32 number = 1;
+}
+
+// The response message containing the greetings
+message SortResponse {
+  repeated int32 number = 1;
+}

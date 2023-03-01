@@ -11,7 +11,8 @@
     <modules>
         <module>module-rmi</module>
         <module>module-corba</module>
-        <module>module-xmlrpc</module>
+        <module>module-xmlrpc-java</module>
+        <module>module-grpc-java</module>
     </modules>
 
     <build>
