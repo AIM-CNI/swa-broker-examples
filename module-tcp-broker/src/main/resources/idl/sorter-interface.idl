@@ -1,0 +1,14 @@
+# Simple Broker IDL (custom, line based, TCP)
+
+service Sorter {
+  List<int32> sort(List<int32> dataToSort)
+}
+
+# Registry operations
+# REGISTER|<serviceName>|<host>|<port>
+# LOOKUP|<serviceName>
+# Response: OK | NOT_FOUND | FOUND|<host>|<port>
+
+# Sorter operations
+# Request:  SORT|<comma-separated-int-list>
+# Response: RESULT|<comma-separated-int-list>

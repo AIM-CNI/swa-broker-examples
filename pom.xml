@@ -13,6 +13,7 @@
         <module>module-corba</module>
         <module>module-xmlrpc-java</module>
         <module>module-grpc-java</module>
+        <module>module-tcp-broker</module>
     </modules>
 
     <build>

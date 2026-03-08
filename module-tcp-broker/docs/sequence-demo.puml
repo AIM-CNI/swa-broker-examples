@@ -1,0 +1,41 @@
+@startuml
+hide footbox
+title TCP Broker Demo - Register, Lookup, Sort
+
+autonumber
+
+actor User
+participant "Python Client\n(sorter_client.py)" as Client
+participant "Python Registry Stub\n(registry_stub.py)" as PyRegistryStub
+participant "Java Registry\n(RegistryServer)" as Registry
+participant "Python Sorter Stub\n(sorter_stub.py)" as PySorterStub
+participant "Java Sorter Skeleton\n(SorterSkeleton)" as Skeleton
+participant "Java Sorter Impl\n(SorterImpl)" as Impl
+
+== Provider Startup and Registration ==
+participant "Java Sorter Provider\n(SorterProvider)" as Provider
+participant "Java Registry Client\n(RegistryClient)" as JavaRegistryClient
+
+User -> Provider : Start sorter provider
+Provider -> JavaRegistryClient : register("sorter", host, port)
+JavaRegistryClient -> Registry : REGISTER|sorter|127.0.0.1|7000
+Registry --> JavaRegistryClient : OK
+JavaRegistryClient --> Provider : registration success
+Provider -> Skeleton : start listening on 7000
+
+== Client Lookup and Remote Call ==
+User -> Client : Run client
+Client -> PyRegistryStub : lookup("sorter")
+PyRegistryStub -> Registry : LOOKUP|sorter
+Registry --> PyRegistryStub : FOUND|127.0.0.1|7000
+PyRegistryStub --> Client : (127.0.0.1, 7000)
+
+Client -> PySorterStub : sort([5,4,3,2,1])
+PySorterStub -> Skeleton : SORT|5,4,3,2,1
+Skeleton -> Impl : sort([5,4,3,2,1])
+Impl --> Skeleton : [1,2,3,4,5]
+Skeleton --> PySorterStub : RESULT|1,2,3,4,5
+PySorterStub --> Client : [1,2,3,4,5]
+Client --> User : print sorted result
+
+@enduml

@@ -9,9 +9,7 @@ public class SorterProvider {
         try {
             Sorter sorter = new SorterImpl();
             LocateRegistry.createRegistry(1099).bind("sorter", sorter);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        } catch (AlreadyBoundException e) {
+        } catch (RemoteException | AlreadyBoundException e) {
             e.printStackTrace();
         }
     }
