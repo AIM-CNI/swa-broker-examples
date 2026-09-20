@@ -1,9 +1,11 @@
 Broker Architecture Examples
 ============================
-This repository contains three modules implementing the Broker Architecture pattern:
+This repository contains several modules implementing the Broker Architecture pattern:
 * module-corba (using JacORB 3.9)
 * module-rmi
 * module-xmlrpc (using Apache XML-RPC)
+* module-grpc (using gRPC)
+* module-tcp-broker (using TCP sockets)
 
 Prerequisites
 -------------
@@ -14,8 +16,17 @@ Prerequisites
 
 How to run
 ----------
+TCP Broker:
+* Using IntelliJ: Run RegistryServer first, then SorterProvider, then SorterClient.
+* There is a Python client available in the py folder.
+* Use the sequence diagram in the docs folder to understand the interactions between the components.
+
+GRPC:
+* Using IntelliJ: Run SorterProvider first, then SorterClient. In case of compile errors, run `mvn clean install` in the module-grpc-java folder first to generate the grpc stubs/skeletons.
+
 RMI & XMLRPC: 
 * Using IntelliJ: Run SorterProvider first, then SorterClient
+* For XMLRPC there is also a Python client available in module-xmlrpc-python-client.
 
 CORBA:
 * Go to module-corba/target/classes

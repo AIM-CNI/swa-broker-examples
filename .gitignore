@@ -1,5 +1,6 @@
-.idea/**
+**/.idea/**
 **/target/*
 *.iml
 **/jacorb-3.9/**
 **/.DS_Store
+**/.venv/**
